@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Фотошкола — Заявки</title>
+
+  <link rel="icon" id="faviconLink" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2f5bea">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Фотошкола">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <!-- ЛОГИН (логотип только здесь) -->
+  <div id="loginView" class="view">
+    <form id="loginForm" class="card login-card">
+      <img id="loginLogoImg" src="/icon.svg" alt="Логотип фотошколы" class="login-logo">
+      <h1>Фотошкола</h1>
+      <p>Вход для менеджеров</p>
+      <input id="loginUsername" placeholder="Логин" autocomplete="username" required>
+      <input id="loginPassword" type="password" placeholder="Пароль" autocomplete="current-password" required>
+      <button type="submit">Войти</button>
+      <div id="loginError" class="error"></div>
+    </form>
+  </div>
+
+  <!-- ПРИЛОЖЕНИЕ -->
+  <div id="appView" class="view hidden">
+    <header>
+      <div class="brand">Фотошкола — <span id="currentUser"></span></div>
+      <div class="header-actions">
+        <button id="installBtn" class="install-btn hidden">📲 Установить</button>
+        <button id="logoutBtn">Выйти</button>
+      </div>
+    </header>
+
+    <nav>
+      <button id="showFormBtn" class="nav-btn active">Написание заявки</button>
+      <button id="showDbBtn" class="nav-btn">База данных</button>
+    </nav>
+
+    <!-- Форма -->
+    <section id="formSection">
+      <form id="applicationForm" class="card">
+        <div id="editBanner" class="edit-banner hidden">
+          ✏️ Редактирование заявки <b id="editBannerId"></b>
+          <button type="button" id="cancelEditBtn" class="btn-secondary">Отмена</button>
+        </div>
+
+        <h2 id="formTitle">Новая заявка</h2>
+
+        <label>Филиал
+          <select id="branch"></select>
+        </label>
+
+        <label>ФИО родителя
+          <input id="parentName" placeholder="Иванов Иван Иванович" autocomplete="off">
+        </label>
+
+        <label>Телефон родителя
+          <input id="parentPhone" type="tel" placeholder="89000000000" inputmode="numeric" autocomplete="off" value="8">
+        </label>
+
+        <label>ФИО ребенка
+          <input id="childName" placeholder="Иванов Петр" autocomplete="off">
+        </label>
+
+        <label>Возраст ученика
+          <select id="childAge"></select>
+        </label>
+
+        <label>Возрастная группа (определяется автоматически)
+          <select id="ageGroup" disabled>
+            <option value="">Сначала выберите возраст</option>
+            <option value="Средняя">Средняя (7–12 лет)</option>
+            <option value="Старшая">Старшая (13–18 лет)</option>
+          </select>
+        </label>
+
+        <label>Дата (воскресенье)
+          <select id="date"></select>
+        </label>
+
+        <label>Время
+          <select id="time"></select>
+        </label>
+
+        <label>Комментарии <small id="commentCounter">0/200</small>
+          <textarea id="comments" maxlength="200" rows="3"></textarea>
+        </label>
+
+        <button type="submit" id="submitBtn">Отправить заявку</button>
+        <div id="formMessage" class="message"></div>
+      </form>
+    </section>
+
+    <!-- База данных -->
+    <section id="dbSection" class="hidden">
+      <div class="toolbar">
+        <button id="exportBtn">Выгрузить в Excel</button>
+      </div>
+      <div class="table-wrap">
+        <table id="appsTable">
+          <thead></thead>
+          <tbody id="appsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- МОДАЛКА АУДИТА -->
+  <div id="auditModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="auditModalTitle">История заявки</h3>
+        <button id="closeAuditModal" class="btn-icon">✕</button>
+      </div>
+      <div id="auditModalBody" class="audit-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
