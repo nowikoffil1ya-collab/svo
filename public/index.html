@@ -4,26 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Фотошкола — Заявки</title>
-
   <link rel="icon" id="faviconLink" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#2f5bea">
+  <meta name="theme-color" content="#254b73">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Фотошкола">
-
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 
-  <!-- ЛОГИН (логотип только здесь) -->
+  <!-- ЛОГИН -->
   <div id="loginView" class="view">
+    <button type="button" class="theme-toggle login-theme-toggle" title="Сменить тему">🌙</button>
+
     <form id="loginForm" class="card login-card">
-      <img id="loginLogoImg" src="/icon.svg" alt="Логотип фотошколы" class="login-logo">
-      <h1>Фотошкола</h1>
+      <img id="loginLogoImg" src="/icon.svg" alt="Фотошкола" class="login-banner">
+
       <p>Вход для менеджеров</p>
       <input id="loginUsername" placeholder="Логин" autocomplete="username" required>
       <input id="loginPassword" type="password" placeholder="Пароль" autocomplete="current-password" required>
@@ -35,8 +35,13 @@
   <!-- ПРИЛОЖЕНИЕ -->
   <div id="appView" class="view hidden">
     <header>
-      <div class="brand">Фотошкола — <span id="currentUser"></span></div>
+      <div class="brand">
+        <img id="headerBanner" src="/icon.svg" alt="Фотошкола" class="header-banner">
+        <span class="header-sep">—</span>
+        <span id="currentUser"></span>
+      </div>
       <div class="header-actions">
+        <button type="button" class="theme-toggle" title="Сменить тему">🌙</button>
         <button id="installBtn" class="install-btn hidden">📲 Установить</button>
         <button id="logoutBtn">Выйти</button>
       </div>
@@ -61,7 +66,7 @@
           <select id="branch"></select>
         </label>
 
-        <label>ФИО родителя
+        <label>ФИО родителя <small>(необязательно)</small>
           <input id="parentName" placeholder="Иванов Иван Иванович" autocomplete="off">
         </label>
 
@@ -69,7 +74,7 @@
           <input id="parentPhone" type="tel" placeholder="89000000000" inputmode="numeric" autocomplete="off" value="8">
         </label>
 
-        <label>ФИО ребенка
+        <label>ФИО ребенка <small>(необязательно)</small>
           <input id="childName" placeholder="Иванов Петр" autocomplete="off">
         </label>
 
@@ -77,20 +82,16 @@
           <select id="childAge"></select>
         </label>
 
-        <label>Возрастная группа (определяется автоматически)
-          <select id="ageGroup" disabled>
-            <option value="">Сначала выберите возраст</option>
-            <option value="Средняя">Средняя (7–12 лет)</option>
-            <option value="Старшая">Старшая (13–18 лет)</option>
+        <label>Возрастная группа <small>(автоматически, можно изменить)</small>
+          <select id="ageGroup">
+            <option value="">Выберите группу</option>
+            <option value="Средняя">Средняя (5–12 лет)</option>
+            <option value="Взрослая">Взрослая (13–25 лет)</option>
           </select>
         </label>
 
         <label>Дата (воскресенье)
           <select id="date"></select>
-        </label>
-
-        <label>Время
-          <select id="time"></select>
         </label>
 
         <label>Комментарии <small id="commentCounter">0/200</small>
@@ -104,8 +105,23 @@
 
     <!-- База данных -->
     <section id="dbSection" class="hidden">
+      <div class="filters-box filters-main">
+        <div class="filters-title-row">
+          <div class="filters-title">Фильтр</div>
+          <button type="button" id="resetFiltersBtn" class="btn-small btn-secondary">Сбросить</button>
+        </div>
+        <div id="mainFiltersGrid" class="filters-grid"></div>
+      </div>
+
+      <details class="filters-box filters-extra">
+        <summary>Дополнительные фильтры</summary>
+        <div id="extraFiltersGrid" class="filters-grid"></div>
+      </details>
+
+      <div id="filterInfo" class="filter-info hidden"></div>
+
       <div class="toolbar">
-        <button id="exportBtn">Выгрузить в Excel</button>
+        <button id="exportBtn">Выгрузить в Excel (от старых к новым)</button>
       </div>
       <div class="table-wrap">
         <table id="appsTable">
